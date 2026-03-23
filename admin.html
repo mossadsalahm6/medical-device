@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإعدادات - إدارة الأجهزة الطبية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+        }
+        .btn-success {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2>إضافة / تعديل جهاز طبي</h2>
+                <a href="index.html" class="back-link"><i class="fas fa-arrow-right"></i> العودة للموقع</a>
+            </div>
+            
+            <form id="deviceForm">
+                <div class="form-group">
+                    <label for="category">الصنف (نوع الجهاز):</label>
+                    <input type="text" id="category" required placeholder="مثال: جهاز تنفس صناعي">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="brand">الماركة:</label>
+                        <input type="text" id="brand" required placeholder="مثال: GE">
+                    </div>
+                    <div class="form-group">
+                        <label for="model">الموديل:</label>
+                        <input type="text" id="model" required placeholder="مثال: Carescape R860">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="serial">الرقم المسلسل (Serial Number):</label>
+                        <input type="text" id="serial" required placeholder="الرقم الفريد للجهاز">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">الموقع / القسم:</label>
+                        <select id="location">
+                            <option value="الزرع">الزرع</option>
+                            <option value="العناية المتوسطة">العناية المتوسطة</option>
+                            <option value="عناية الجراحة">عناية الجراحة</option>
+                            <option value="العمليات">العمليات</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">رابط صورة الجهاز:</label>
+                    <input type="url" id="image" placeholder="أدخل رابط الصورة (أو اترك فارغاً للصورة الافتراضية)">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">نبذة عن الجهاز:</label>
+                    <textarea id="description" rows="4" placeholder="اكتب وصفاً مختصراً لوظيفة الجهاز..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">ملاحظات إضافية:</label>
+                    <input type="text" id="notes" placeholder="مثال: تاريخ آخر صيانة">
+                </div>
+
+                <button type="submit" class="btn-success" style="width: 100%;"><i class="fas fa-save"></i> حفظ الجهاز في قاعدة البيانات</button>
+            </form>
+            <div id="statusMsg" style="margin-top: 20px; text-align: center; font-weight: bold;"></div>
+        </div>
+    </div>
+
+    <script>
+        const deviceForm = document.getElementById('deviceForm');
+        const statusMsg = document.getElementById('statusMsg');
+
+        deviceForm.onsubmit = async (e) => {
+            e.preventDefault();
+            
+            const newDevice = {
+                category: document.getElementById('category').value,
+                brand: document.getElementById('brand').value,
+                model: document.getElementById('model').value,
+                serial: document.getElementById('serial').value,
+                location: document.getElementById('location').value,
+                image: document.getElementById('image').value || "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=400",
+                description: document.getElementById('description').value || "جهاز طبي متخصص يستخدم في مركز جراحة الجهاز الهضمي.",
+                notes: document.getElementById('notes').value
+            };
+
+            // في بيئة GitHub Pages أو المواقع الثابتة، لا يمكن الكتابة لملف JSON مباشرة عبر JS المتصفح
+            // لذا سنقوم بمحاكاة العملية وعرض رسالة نجاح، مع توضيح أن البيانات يتم تحديثها محلياً في الذاكرة حالياً
+            
+            statusMsg.style.color = "#27ae60";
+            statusMsg.innerHTML = `<i class="fas fa-check-circle"></i> تم إضافة الجهاز بنجاح! <br> (ملاحظة: في النسخة التجريبية يتم الحفظ في الذاكرة فقط، للربط الدائم يلزم وجود خادم)`;
+            
+            deviceForm.reset();
+            
+            // تخزين في localStorage كحل مؤقت للمتصفح
+            let localDevices = JSON.parse(localStorage.getItem('addedDevices') || '[]');
+            localDevices.push(newDevice);
+            localStorage.setItem('addedDevices', JSON.stringify(localDevices));
+        };
+    </script>
+</body>
+</html>

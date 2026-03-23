@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز جراحة الجهاز الهضمي وزراعة الكبد - نظام تتبع الأجهزة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- ZXing for Barcode Scanning -->
+    <script src="https://unpkg.com/@zxing/library@latest"></script>
+</head>
+<body>
+    <header class="header animate__animated animate__fadeInDown">
+        <div class="container header-content">
+            <div class="logos">
+                <img src="images/logo1.png" alt="Logo 1" class="logo">
+                <img src="images/logo2.png.jpg" alt="Logo 2" class="logo">
+            </div>
+            <div class="title-section">
+                <h1>مركز جراحة الجهاز الهضمي وزراعة الكبد</h1>
+                <p>جامعة المنصورة - نظام إدارة وتتبع الأجهزة الطبية</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="search-section animate__animated animate__fadeInUp">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="ابحث باسم الجهاز، الماركة، أو الرقم المسلسل...">
+                <button id="scanBtn" class="btn-primary"><i class="fas fa-barcode"></i> مسح باركود</button>
+            </div>
+        </section>
+
+        <section id="scannerContainer" class="scanner-container hidden">
+            <div class="scanner-box">
+                <video id="video" width="100%" height="auto"></video>
+                <div class="scanner-overlay"></div>
+                <button id="closeScanner" class="btn-danger">إغلاق الكاميرا</button>
+            </div>
+        </section>
+
+        <section id="resultsSection" class="results-grid">
+            <!-- Results will be injected here by JavaScript -->
+            <div class="loading">جاري تحميل البيانات...</div>
+        </section>
+    </main>
+
+    <!-- Device Details Modal -->
+    <div id="deviceModal" class="modal hidden">
+        <div class="modal-content animate__animated animate__zoomIn">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody">
+                <!-- Details injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Access Notification -->
+    <div id="adminHint" class="admin-hint">
+        اضغط <kbd>Ctrl</kbd> + <kbd>F1</kbd> للدخول إلى لوحة الإعدادات
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 مركز جراحة الجهاز الهضمي وزراعة الكبد - جامعة المنصورة. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
